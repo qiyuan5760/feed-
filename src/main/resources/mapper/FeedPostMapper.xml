@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.niit.feed.mapper.FeedPostMapper">
+
+    <select id="findMissedPosts" resultType="com.niit.feed.model.FeedPost">
+        SELECT p.*, u.name AS user_name
+        FROM feed_post p
+        JOIN `user` u ON p.user_id = u.id
+        WHERE p.user_id IN
+        <foreach collection="followedUserIds" item="uid" open="(" separator="," close=")">
+            #{uid}
+        </foreach>
+        AND p.created_at &gt; #{since}
+        AND (p.visible_until IS NULL OR p.visible_until &gt; NOW())
+        AND NOT EXISTS (
+            SELECT 1 FROM feed_inbox i WHERE i.user_id = #{userId} AND i.post_id = p.id
+        )
+        ORDER BY p.created_at DESC
+        LIMIT #{size}
+    </select>
+
+</mapper>

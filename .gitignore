@@ -1,0 +1,13 @@
+# Build outputs
+node_modules/
+target/
+
+# Archives
+*.tar.gz
+
+# IDE personal settings
+.idea/workspace.xml
+
+# OS
+.DS_Store
+Thumbs.db

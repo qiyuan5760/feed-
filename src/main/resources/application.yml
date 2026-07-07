@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # Day1-2 单库模式（兼容旧配置）
+    url: jdbc:mysql://192.168.10.121:3306/feed_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    # Day3 读写分离配置（主库）
+    master:
+      url: jdbc:mysql://192.168.10.121:3306/feed_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+      username: root
+      password: 123456
+
+    # Day3 读写分离配置（从库，默认关闭）
+    slave:
+      enabled: false
+      url: jdbc:mysql://192.168.10.121:3307/feed_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+      username: root
+      password: 123456
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.niit.feed.model
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.niit.feed: DEBUG
